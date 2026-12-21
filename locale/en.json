@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "DSH-Hitbox",
+    "description": "Five shortcuts beside the composer: OK, parallelism, progress, clarification and handoff. Click to steer a running session or send normally when idle, without touching drafts or attachments."
+  },
+  "ui": {
+    "busy": "Sending…",
+    "queued": "Sent",
+    "steered": "Steered",
+    "unavailable": "This session isn’t ready to send yet.",
+    "denied": "You can’t send messages in this session.",
+    "failed": "Send not confirmed. Check the conversation before retrying.",
+    "stopped": "The run ended before steering. Send again."
+  }
+}

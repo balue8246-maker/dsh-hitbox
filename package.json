@@ -1,0 +1,28 @@
+{
+  "name": "dsh-hitbox",
+  "version": "1.0.0",
+  "description": "Five comic-book prompt shortcuts for DeepSeek Harness, right beside the message box.",
+  "homepage": "https://github.com/balue8246-maker/dsh-hitbox#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/balue8246-maker/dsh-hitbox.git" },
+  "bugs": { "url": "https://github.com/balue8246-maker/dsh-hitbox/issues" },
+  "keywords": ["deepseek-harness", "dsh-plugin", "prompt-shortcuts", "comic-book"],
+  "engines": { "dsh": "^0.3.0-rc.2" },
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "test": "node check.mjs" },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md", "README.en.md", "INSTALL_FOR_AI.md", "docs", "src", "build.mjs", "check.mjs"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-chat", "@deepseek-ai/dsh-api-session-controller", "@deepseek-ai/dsh-client-locale"]
+    }
+  }
+}
