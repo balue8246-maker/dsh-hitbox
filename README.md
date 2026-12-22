@@ -2,9 +2,11 @@
 
 **给 DeepSeek Harness 的输入框加五个漫画按钮。** 想问进度，点一下喇叭；没听懂，点一下回旋箭头。正在写的半段消息和刚拖进来的附件都留在原地。
 
-![从左到右：OK、SWARM、REPORT、PARDON、HANDOFF](docs/row.png)
+![Hitbox 五键随闪电收进橙点，再从橙点展开](docs/hitbox-electric.gif)
 
 [下载可安装 ZIP](https://github.com/balue8246-maker/dsh-hitbox/releases/latest/download/dsh-hitbox.zip) · [交给 AI 安装](INSTALL_FOR_AI.md) · [English](README.en.md) · [反馈问题](https://github.com/balue8246-maker/dsh-hitbox/issues)
+
+**收起与展开** · 点横排左侧的右箭头（竖排底部的下箭头），五键随闪电收进输入框右上沿的橙点，不再占一行。点橙点展开。收展不发消息，浏览器只在本地记住收起状态。
 
 ## 五个动作
 
@@ -33,7 +35,7 @@
 
 ## 安装
 
-在 **DeepSeek Harness 0.3.0-rc.2** 网页界面实测。需要支持本地插件的 DSH 环境，不是浏览器扩展，也不适用于普通 DeepSeek 聊天网页。非官方社区插件。
+本版收展效果在 **DeepSeek Harness 0.3.0-rc.4** 网页界面实测。需要支持本地插件的 DSH 环境，不是浏览器扩展，也不适用于普通 DeepSeek 聊天网页。非官方社区插件。
 
 **交给 AI：** 把上面的 ZIP 发给能操作目标 DSH 的助手，附上这句话：
 

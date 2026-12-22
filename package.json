@@ -1,6 +1,6 @@
 {
   "name": "dsh-hitbox",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Five comic-book prompt shortcuts for DeepSeek Harness, right beside the message box.",
   "homepage": "https://github.com/balue8246-maker/dsh-hitbox#readme",
   "repository": { "type": "git", "url": "git+https://github.com/balue8246-maker/dsh-hitbox.git" },

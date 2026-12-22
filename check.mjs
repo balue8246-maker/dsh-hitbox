@@ -18,7 +18,9 @@ let plugin, clean, mounted, session, complete, error, time = 0;
 const timers = new Map(), slots = new Map(), sends = [];
 const seat='conversation.input.dock';
 const event=(id,detail=1)=>({detail,currentTarget:{get isConnected(){return id===mounted;},getClientRects:()=>[{}],getAttribute:()=> 'false'}});
-const window = {innerWidth:1300, matchMedia:()=>({matches:false}),__ModuleLoader__:{load(mod){ plugin=mod; }}};
+const storage = new Map();
+const window = {innerWidth:1300, matchMedia:()=>({matches:false}),__ModuleLoader__:{load(mod){ plugin=mod; }},
+  localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}};
 const source = read(pkg.exports['./client']);
 const labels=['OK!!!','SWARM!!!','REPORT!!!','PARDON???','HANDOFF!!!'];
 assert.equal(art.length,labels.length);
@@ -71,14 +73,31 @@ function choose(id) {
   tick(40);
 }
 assert.equal(slots.size,1);
-function buttons(allowed=true){
+function stack(allowed=true){
   const body = slots.get(seat)({sessionId:mounted,useSession:fn=>fn(session.getSnapshot()),useAccess:()=>allowed,
     get inputActions(){throw new Error('must not access draft or attachments');},
   });
-  return body.children[0].children[1].children[1].map(x=>x.props);
+  return body.children[0].children[1];
 }
+const tray=(allowed=true)=>stack(allowed).children[2];
+const buttons=(allowed=true)=>tray(allowed).children[0].map(x=>x.props).filter(p=>!p.disabled);
+const control=()=>stack().children[1].props;
+const fold=()=>control().onClick({stopPropagation(){}});
 choose('one');tick(50);
 const first = buttons();
+assert.equal(control()['aria-expanded'],true);
+assert.equal(control().type,'button');
+fold(); assert.equal(buttons().length,0); assert.equal(control()['aria-expanded'],false);
+assert.equal(tray().props['aria-hidden'],true);
+assert.equal(tray().children[0].length,5); // Mounted for the return transition, never actionable.
+assert.equal(storage.get('dsh-hitbox:folded'),'1');
+first[0].onClick(event('one'));assert.equal(sends.length,0);
+choose('two');assert.equal(buttons().length,0);
+fold(); assert.equal(storage.get('dsh-hitbox:folded'),'0');
+const moving=event('two');
+moving.currentTarget.getAnimations=()=>[{id:'hb6-combo-flight'}];
+buttons()[4].onClick(moving);assert.equal(sends.length,0);
+choose('one');assert.equal(buttons().length,5);assert.equal(sends.length,0);
 assert.deepEqual(Array.from(first,p=>p['aria-label']),labels);
 for (const props of first) {
   assert(!props.title && !props.onPointerEnter && !props.onFocus);

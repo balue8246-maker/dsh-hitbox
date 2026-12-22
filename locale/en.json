@@ -4,6 +4,8 @@
     "description": "Five shortcuts beside the composer: OK, parallelism, progress, clarification and handoff. Click to steer a running session or send normally when idle, without touching drafts or attachments."
   },
   "ui": {
+    "collapse": "Collapse Hitbox shortcuts",
+    "expand": "Expand Hitbox shortcuts",
     "busy": "Sending…",
     "queued": "Sent",
     "steered": "Steered",

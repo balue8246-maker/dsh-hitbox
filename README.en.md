@@ -2,9 +2,11 @@
 
 Five comic-book shortcuts for **DeepSeek Harness**. Ask for a progress update without losing the message you were writing, or get a handoff ready before moving to a new chat.
 
-![OK, SWARM, REPORT, PARDON and HANDOFF](docs/row.png)
+![The five shortcuts fold into an orange dot and spring back out](docs/hitbox-electric.gif)
 
 [Download the ready-to-install ZIP](https://github.com/balue8246-maker/dsh-hitbox/releases/latest/download/dsh-hitbox.zip) · [中文](README.md) · [Issues](https://github.com/balue8246-maker/dsh-hitbox/issues)
+
+**Fold and unfold** · Click the right arrow to the left of OK (or the down arrow below the vertical stack). The shortcuts fold into an orange dot on the top-right edge of the composer. Click the dot to bring them back. Toggling never sends a message. Your browser remembers the folded state locally.
 
 | Move | What a click sends |
 | --- | --- |
@@ -18,7 +20,7 @@ Five comic-book shortcuts for **DeepSeek Harness**. Ask for a progress update wi
 
 ## Install
 
-Community plugin for the DeepSeek Harness Web UI, tested with DSH `0.3.0-rc.2`. Not a browser extension. You need local plugin installation access on the machine running DSH.
+Community plugin for the DeepSeek Harness Web UI. The fold animation was tested with DSH `0.3.0-rc.4`. Not a browser extension. You need local plugin installation access on the machine running DSH.
 
 Give the ZIP to your DSH assistant and say: “Follow INSTALL_FOR_AI.md to install DSH Hitbox in this profile. Check compatibility and duplicates first. Verify the five buttons without sending a message.”
 
