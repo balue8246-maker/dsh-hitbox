@@ -40,6 +40,9 @@ for (const layers of art) {
 assert.doesNotMatch(source,/hb6-text|hb6-info|setHover|setFocus|moves\[preview\]/);
 assert.doesNotMatch(source,/sidebarRight|openTab|sidebar\.right|IntersectionObserver/);
 assert.match(source,/contain: layout paint/);
+// A newly mounted session or a new container width must not animate the dot.
+const css = read('src/hitbox.css');
+assert.doesNotMatch(css, /transition(?:-property)?\s*:[^;}]*\b(?:left|top|max-height|all)\b/);
 runInNewContext(source, {window, performance:{now:()=>time},
   setTimeout(f,ms) { timers.set(f,time+ms); return f; }, clearTimeout(f) { timers.delete(f); }});
 function tick(delta) {
@@ -93,6 +96,8 @@ assert.equal(tray().children[0].length,5); // Mounted for the return transition,
 assert.equal(storage.get('dsh-hitbox:folded'),'1');
 first[0].onClick(event('one'));assert.equal(sends.length,0);
 choose('two');assert.equal(buttons().length,0);
+assert.equal(control()['aria-expanded'],false);
+assert.equal(stack().props['data-folded'],true);
 fold(); assert.equal(storage.get('dsh-hitbox:folded'),'0');
 const moving=event('two');
 moving.currentTarget.getAnimations=()=>[{id:'hb6-combo-flight'}];

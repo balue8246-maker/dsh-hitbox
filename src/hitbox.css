@@ -6,9 +6,8 @@
   color: var(--dsw-alias-label-primary); background: transparent;
   container: hb6 / inline-size; overflow-anchor: none; z-index: 2;
   align-items: flex-end; max-height: 52px;
-  --fold-time: 315ms; --fold-ease: cubic-bezier(.22,.76,.24,1);
 }
-.hb6-pane:has(.hb6-stack[data-folded=true]) { max-height: 0; --fold-time: 345ms; --fold-ease: cubic-bezier(.57,.04,.4,1); }
+.hb6-pane:has(.hb6-stack[data-folded=true]) { max-height: 0; }
 .hb6-pane .hb6-stack {
   position: relative; flex: none; width: 652px; margin-right: 100%;
   /* Both the artwork and the control converge on the same point on the card rim. */
@@ -97,12 +96,6 @@
 }
 .hb6-stack[data-folded=true] .hb6-status[data-error=true] {
   right: calc(100% - var(--dot-x) + 20px); bottom: calc(100% - var(--dot-y)); max-width: 60vw;
-}
-/* Reversals follow the current position; no motion on load or session switches. */
-@media (prefers-reduced-motion: no-preference) {
-  .hb6-pane { transition: max-height var(--fold-time) var(--fold-ease); }
-  .hb6-pane:has(.hb6-stack[data-folded=true]) { transition: max-height 200ms ease-in-out 130ms; }
-  .hb6-pane .hb6-toggle { transition: left var(--fold-time) var(--fold-ease), top var(--fold-time) var(--fold-ease); }
 }
 .hb6-pane .hb6-move[aria-disabled=true] { cursor: default; }
 .hb6-pane .hb6-move:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }

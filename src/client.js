@@ -56,8 +56,12 @@ window.__ModuleLoader__.load({
     function combo(stack, closing) {
       if (!stack?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const dot = stack.querySelector('.hb6-fuse');
+      const pane = stack.parentElement;
+      const handle = stack.querySelector('.hb6-toggle');
+      const {left,top} = getComputedStyle(handle);
+      const {maxHeight} = getComputedStyle(pane);
       const buttons = [...stack.querySelectorAll('.hb6-move')];
-      const active = stack.getAnimations({subtree:true}).filter(a => a.id?.startsWith('hb6-combo'));
+      const active = pane.getAnimations({subtree:true}).filter(a => a.id?.startsWith('hb6-combo'));
       const poses = buttons.map(b => {
         const x = dot.offsetLeft - b.offsetLeft - b.offsetWidth/2;
         const y = dot.offsetTop - b.offsetTop - b.offsetHeight/2;
@@ -67,6 +71,11 @@ window.__ModuleLoader__.load({
       for (const a of active) a.cancel();
       const play = (el,frames,duration,delay=0,id='hb6-combo') =>
         el.animate(frames,{id,duration,delay,fill:'backwards'});
+      // Only a click animates from the current pose to the new CSS position.
+      // An empty final keyframe follows the layout; a fresh session has no flight.
+      const unfold = 'cubic-bezier(.22,.76,.24,1)';
+      play(handle,[{left,top,easing:closing?'cubic-bezier(.57,.04,.4,1)':unfold},{}],closing?345:315,0,'hb6-combo-handle');
+      play(pane,[{maxHeight,easing:closing?'ease-in-out':unfold},{}],closing?200:315,closing?130:0,'hb6-combo-height');
       const ease = 'cubic-bezier(.17,.75,.22,1)';
       const home = 'translate(0px,0px) rotate(0deg) scale(1,1)';
       buttons.forEach((b,i) => {
