@@ -9,14 +9,13 @@
 }
 .hb6-pane:has(.hb6-stack[data-folded=true]) { max-height: 0; }
 .hb6-pane .hb6-stack {
-  position: relative; flex: none; width: 652px; margin-right: 100%;
-  /* Both the artwork and the control converge on the same point on the card rim. */
+  position: relative; flex: none; width: 604px; margin-right: 100%;
+  /* One point on the card rim: the toggle never leaves it, the artwork flies out of it and back. */
   --dot-x: calc(100% - 38px); --dot-y: calc(100% + 6px);
-  --handle-x: 22px; --handle-y: 50%;
 }
 .hb6-pane .hb6-tray {
   box-sizing: border-box; display: flex; gap: 4px; align-items: center;
-  padding: 2px 0 2px 48px; position: relative;
+  padding: 2px 0; position: relative;
   /* Rotating transparent SVG canvases must never enlarge the chat scrollport. */
   contain: layout paint; overflow: clip; overflow-clip-margin: 16px;
 }
@@ -46,56 +45,53 @@
 .hb6-pane .hb6-toggle {
   appearance: none; background: transparent; border: 0; padding: 0; margin: 0;
   position: absolute; z-index: 4; display: grid; place-items: center;
-  left: var(--handle-x); top: var(--handle-y); transform: translate(-50%,-50%);
-  width: 44px; height: 32px; flex: none; pointer-events: auto; cursor: pointer;
+  left: var(--dot-x); top: var(--dot-y); transform: translate(-50%,-50%);
+  width: 32px; height: 28px; flex: none; pointer-events: auto; cursor: pointer;
   touch-action: manipulation; color: var(--dsw-alias-label-primary); border-radius: 50%;
 }
 .hb6-toggle > span {
   width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  transition: transform 160ms cubic-bezier(.2,.75,.3,1), background-color 120ms;
-}
-.hb6-toggle svg { opacity: .7; }
-.hb6-toggle[aria-expanded=false] > span {
   background: #ff7900; transform: scale(.38);
   box-shadow: 0 0 0 7px var(--dsw-alias-bg-base);
+  transition: transform 160ms cubic-bezier(.2,.75,.3,1), background-color 120ms;
 }
-.hb6-toggle[aria-expanded=false] svg { opacity: 0; transform: rotate(180deg); }
+.hb6-toggle svg { opacity: 0; }
+.hb6-toggle[aria-expanded=false] svg { transform: rotate(180deg); }
 .hb6-toggle:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); }
 .hb6-toggle:focus-visible > span { transform: scale(1); }
-.hb6-toggle[aria-expanded=false]:focus-visible svg { opacity: 1; color: var(--dsw-alias-bg-base); }
+.hb6-toggle:focus-visible svg { opacity: 1; color: var(--dsw-alias-bg-base); }
 @media (hover: hover) {
   .hb6-toggle:hover > span { transform: scale(1.04); }
-  .hb6-toggle[aria-expanded=false]:hover svg { opacity: 1; color: var(--dsw-alias-bg-base); }
+  .hb6-toggle:hover svg { opacity: 1; color: var(--dsw-alias-bg-base); }
 }
 .hb6-toggle:active > span { transform: scale(.85); }
 @media (pointer: coarse) { .hb6-pane .hb6-toggle { height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .hb6-toggle > span { transition: none; } }
 @container hb6-dock (width < 684px) {
   .hb6-pane { width: 100%; box-sizing: border-box; padding: 0 16px; }
-  .hb6-pane .hb6-stack { margin: 0; width: 100%; }
+  .hb6-pane .hb6-stack { margin: 0; width: 100%; max-width: 604px; }
 }
-/* Keep the toggle by the composer, not at the far end of the vertical strip. */
 @container hb6-dock (min-width: 684px) {
   @container hb6 (min-width: 150px) {
     .hb6-pane .hb6-stack {
-      position: absolute; left: 0; bottom: -108px; margin: 0;
+      position: absolute; left: 0; bottom: -72px; margin: 0;
       width: min(100%, 226px, calc(32vh + 28px));
-      --dot-x: -38px; --dot-y: calc(100% - 102px);
-      --handle-x: 50%; --handle-y: calc(100% - 26px);
+      --dot-x: -38px; --dot-y: calc(100% - 66px);
     }
-    .hb6-pane .hb6-tray { flex-direction: column; padding: 10px 14px 46px; overflow-clip-margin: 52px; }
+    .hb6-pane .hb6-tray { flex-direction: column; padding: 10px 14px; overflow-clip-margin: 52px; }
     .hb6-pane .hb6-move { width: 100%; }
-    .hb6-stack .hb6-toggle[aria-expanded=true] svg { transform: rotate(90deg); }
+    /* The strip stands to the right of the dot, so the arrow points the other way here. */
+    .hb6-stack .hb6-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
+    .hb6-stack .hb6-toggle[aria-expanded=false] svg { transform: none; }
+    .hb6-pane .hb6-status[data-error=true] { top: 100%; bottom: auto; }
   }
 }
-.hb6-stack[data-folded=true] .hb6-toggle { left: var(--dot-x); top: var(--dot-y); width: 32px; height: 28px; }
 .hb6-stack[data-folded=true] .hb6-move { pointer-events: none; opacity: 0; visibility: hidden; }
-.hb6-stack[data-folded=true] .hb6-toggle:is(:hover,:focus-visible) > span {
+.hb6-stack .hb6-toggle:is(:hover,:focus-visible) > span {
   background: var(--dsw-alias-brand-primary); box-shadow: none;
 }
 .hb6-stack[data-folded=true] .hb6-status[data-error=true] {
-  right: calc(100% - var(--dot-x) + 20px); bottom: calc(100% - var(--dot-y)); max-width: 60vw;
+  right: calc(100% - var(--dot-x) + 20px); top: auto; bottom: calc(100% - var(--dot-y)); max-width: 60vw;
 }
 .hb6-pane .hb6-move[aria-disabled=true] { cursor: default; }
 .hb6-pane .hb6-move:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
@@ -159,19 +155,18 @@
 .hb6-pane .hb6-move[aria-disabled=false]:active .hb6-art {
   transform: translateY(5%) scale(1.06,.9); transition: transform 80ms cubic-bezier(.3,0,.5,1);
 }
-.hb6-pane .hb6-move[data-hit=true] .hb6-art { animation: hb6-strike 600ms linear; }
+/* The clicked box in flight. Built on the click, removed when its last spark is out. */
+.hb6-shot { position: absolute; left: 0; bottom: 0; width: 0; height: 0; z-index: 6; pointer-events: none; }
+.hb6-shot-box { position: absolute; contain: layout paint; overflow: clip; pointer-events: none; }
+.hb6-shot-box > *, .hb6-boom > * { position: absolute; opacity: 0; will-change: transform, opacity; }
+.hb6-shot-box > .hb6-boom { opacity: 1; left: 0; top: 0; width: 0; height: 0; }
+.hb6-shot-box svg { overflow: visible; }
+.hb6-shot-box > svg[viewBox^="0 "] { transform-origin: 0 50%; }
+.hb6-shot-box > .hb6-plate { z-index: 1; }
+.hb6-shell { box-sizing: border-box; border: 2.5px solid #100d19; }
 .hb6-pane .hb6-spark {
   position: absolute; width: 7%; pointer-events: none; opacity: 0;
   animation: hb6-burst 365ms cubic-bezier(.15,.78,.33,1) var(--delay) both;
-}
-@keyframes hb6-strike {
-  0%, 5% { transform: translateY(5%) scale(1.06,.9); }
-  12%, 17% { transform: translate(var(--attack),var(--lift)) rotate(var(--lean)) scale(1.11,1.09); }
-  31% { transform: translateY(1%) scale(.96,1.04); }
-  48% { transform: scale(1.025,.978); }
-  67% { transform: scale(.99,1.01); }
-  84% { transform: scale(1.003,.997); }
-  100% { transform: none; }
 }
 @keyframes hb6-burst {
   0% { opacity: 0; transform: rotate(var(--r)) scale(.4); }
